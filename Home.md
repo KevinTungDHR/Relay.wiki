@@ -4,7 +4,7 @@ Welcome to the Relay wiki!
 
 [Relay Heroku] ()
 
-* [MVP List] (mvp-list)
+* [MVP List](mvp-list)
 * [Schema] (schema)
 * [Routes] (routes)
 * [Sample State] (sample-state)
