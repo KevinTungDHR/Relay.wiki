@@ -15,9 +15,10 @@
 * Add new workspaces
 * CSS for each respective page
 
-### 4. Channels, Live Chat and Websockets - (2 days) ###
+### 4. Channels, Live Chat and Websockets - (3 days) ###
 * Channels for workspaces can be public or private
-* View the channel browser to see the list of channels they can join
+* View the channel browser to see the list of channels available
+* Users are able to join and leave channels (or request access if private)
 * Messages are sent in real-time without the need for refreshing or polling
 * Users are able to see when other users are online or offline
 
