@@ -100,6 +100,8 @@
 | created_at     | datetime  | not null              |
 | updated_at     | datetime  | not null              |
 
+* `has_many` messages
+* `has_many` members
 
 ### Messages ###
 
@@ -113,8 +115,11 @@
 | created_at       | datetime  | not null              |
 | updated_at       | datetime  | not null              |
 
-polymorphic associations to be used with dms, group_dms, threads and channels
+* `belongs_to` :messageable, polymorphic: true
+* `belongs_to` author
 
+Polymorphic associations:
+* messageable_types: `Channels`, `Direct Chat`, `Group Chat` and `Threads`
 
 ### Bonus ###
 
