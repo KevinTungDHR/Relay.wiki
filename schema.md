@@ -1,22 +1,25 @@
-### Postgresql Database Schema ### 
-WIP
+## Postgresql Database Schema ##
 
-## Users ##
+### Users ###
 
 | column name     | data type | details                |
 |-----------------|-----------|------------------------|
 | id              | integer   | not null, primary key  |
-| username        | string    | not null, unique index |
-| display_name    | string    | not null               |
+| email           | string    | not null, unique index |
+| display_name    | string    | not null, index        |
 | password_digest | string    | not null               |
 | session_token   | string    | not null, unique index |
 | created_at      | datetime  | not null               |
 | updated_at      | datetime  | not null               |
 
-index on username, session_token, unique: true
-has_many: subscriptions, messages
+* index on `email`, `display_name`, `session_token`
+* `email` and `session_token` => unique: true
+* `has_many` subscriptions
+* `has_many` messages
+* `has_many` owned workspaces
+* `has_many` admined channels
 
-## Subscriptions ##
+### Subscriptions ###
 
 | column name       | data type | details                 |
 |-------------------|-----------|-------------------------|
@@ -28,9 +31,10 @@ has_many: subscriptions, messages
 | created_at        | datetime  | not null                |
 | updated_at        | datetime  | not null                |
 
-type: Workspaces, Channels, Group Chats, Threads, (Direct Messages?)
+* Subscription_types: `Workspaces`, `Channels`, `Group Chats`, `Threads`, (`Direct Messages`?)
+* validates :user_id, uniqueness: { scope: [:subscription_id, :subscription_type] }
 
-## Workspaces ##
+### Workspaces ###
 
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
@@ -41,7 +45,10 @@ type: Workspaces, Channels, Group Chats, Threads, (Direct Messages?)
 | created_at  | datetime  | not null              |
 | updated_at  | datetime  | not null              |
 
-## Channels ##
+* belongs to `owner`
+* `has_many` members
+
+### Channels ###
 
 | column name  | data type | details                 |
 |--------------|-----------|-------------------------|
@@ -54,7 +61,10 @@ type: Workspaces, Channels, Group Chats, Threads, (Direct Messages?)
 | created_at   | datetime  | not null                |
 | updated_at   | datetime  | not null                |
 
-## Direct Chat ##
+* belongs to `admin`
+* `has_many` members
+
+### Direct Chat ###
 
 | column name  | data type | details               |
 |--------------|-----------|-----------------------|
@@ -65,9 +75,11 @@ type: Workspaces, Channels, Group Chats, Threads, (Direct Messages?)
 | created_at   | datetime  | not null              |
 | updated_at   | datetime  | not null              |
 
-has_many messages
+* add_index :direct_chats, [:user_one_id, :user_two_id], unique: true
+* `has_many` messages
+* `has_many` users
 
-## Group Chat ##
+### Group Chat ###
 
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
@@ -76,7 +88,10 @@ has_many messages
 | created_at  | datetime  | not null              |
 | updated_at  | datetime  | not null              |
 
-## Threads ##
+* `has_many` messages
+* `has_many` members
+
+### Threads ###
 
 | column name    | data type | details               |
 |----------------|-----------|-----------------------|
@@ -85,7 +100,8 @@ has_many messages
 | created_at     | datetime  | not null              |
 | updated_at     | datetime  | not null              |
 
-## Messages ##
+
+### Messages ###
 
 | column name      | data type | details               |
 |------------------|-----------|-----------------------|
@@ -103,6 +119,7 @@ polymorphic associations to be used with dms, group_dms, threads and channels
 ### Bonus ###
 
 * Roles
+* User Profile - (To set status, profile picture, title, location, etc.)
 * @mentions
 * Reactions
 * Pinning
