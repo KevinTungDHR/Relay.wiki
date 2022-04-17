@@ -72,7 +72,7 @@
 | id           | integer   | not null, primary key |
 | user_one_id  | integer   | not null, foreign key |
 | user_two_id  | integer   | not null, foreign key |
-| channel_id   | integer   | not null              |
+| workspace_id | integer   | not null              |
 | created_at   | datetime  | not null              |
 | updated_at   | datetime  | not null              |
 
@@ -84,12 +84,12 @@
 
 ### Group Chat ###
 
-| column name | data type | details               |
-|-------------|-----------|-----------------------|
-| id          | integer   | not null, primary key |
-| channel_id  | integer   | not null, foreign key |
-| created_at  | datetime  | not null              |
-| updated_at  | datetime  | not null              |
+| column name  | data type | details               |
+|--------------|-----------|-----------------------|
+| id           | integer   | not null, primary key |
+| workspace_id | integer   | not null, foreign key |
+| created_at   | datetime  | not null              |
+| updated_at   | datetime  | not null              |
 
 * `has_many` messages
 * `has_many` members
@@ -100,6 +100,7 @@
 |----------------|-----------|-----------------------|
 | id             | integer   | not null, primary key |
 | parent_message | integer   | not null, foreign key |
+| workspace_id   | integer   | not null, foreign key |
 | created_at     | datetime  | not null              |
 | updated_at     | datetime  | not null              |
 
