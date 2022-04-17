@@ -76,6 +76,8 @@
 | created_at   | datetime  | not null              |
 | updated_at   | datetime  | not null              |
 
+// Repeated data with users. may need to change
+
 * add_index :direct_chats, [:user_one_id, :user_two_id], unique: true
 * `has_many` messages
 * `has_many` users
