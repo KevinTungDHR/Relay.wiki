@@ -21,7 +21,8 @@ has_many: subscriptions, messages
 | column name       | data type | details                 |
 |-------------------|-----------|-------------------------|
 | id                | integer   | not null, primary key   |
-| subscription_id   | big int   | not null                |
+| user_id           | integer   | not null, foreign key   |
+| subscription_id   | big int   | not null, foreign key   |
 | subscription_type | string    | not null                |
 | pending           | boolean   | not null, default: true |
 | created_at        | datetime  | not null                |
