@@ -21,17 +21,18 @@
 
 ### Subscriptions ###
 
-| column name       | data type | details                 |
-|-------------------|-----------|-------------------------|
-| id                | integer   | not null, primary key   |
-| user_id           | integer   | not null, foreign key   |
-| subscription_id   | big int   | not null, foreign key   |
-| subscription_type | string    | not null                |
-| pending           | boolean   | not null, default: true |
-| created_at        | datetime  | not null                |
-| updated_at        | datetime  | not null                |
+| column name        | data type | details                 |
+|--------------------|-----------|-------------------------|
+| id                 | integer   | not null, primary key   |
+| user_id            | integer   | not null, foreign key   |
+| subscribeable_id   | big int   | not null, foreign key   |
+| subscribeable_type | string    | not null                |
+| pending            | boolean   | not null, default: true |
+| created_at         | datetime  | not null                |
+| updated_at         | datetime  | not null                |
 
-* Subscription_types: `Workspaces`, `Channels`, `Group Chats`, `Threads`, (`Direct Messages`?)
+* `belongs to` subscribeable, polymorphic: true
+* Subscribeable_type: `Workspaces`, `Channels`, `Group Chats`, `Threads`, (`Direct Messages`?)
 * validates :user_id, uniqueness: { scope: [:subscription_id, :subscription_type] }
 
 ### Workspaces ###
