@@ -44,7 +44,7 @@
 * `DELETE /api/group-chats` - close a conversation
 
 ### threads ###
-* `GET /api/threads` - get all threads for a user in a workplace
+* `GET /api/threads` - get all threads in subscriptions
 * `POST /api/threads` - start a new thread
 
 ### messages ###
