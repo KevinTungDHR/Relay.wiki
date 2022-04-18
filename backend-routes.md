@@ -43,6 +43,10 @@
 * `PATCH /api/group-chats` - update (add/remove) members to group chat (Need to figure out separation of permissions to remove members or if that's even a thing)
 * `DELETE /api/group-chats` - close a conversation
 
+### threads ###
+* `GET /api/threads` - get all threads for a user in a workplace
+* `POST /api/threads` - start a new thread
+
 ### messages ###
 * `GET /api/messages` - gets all messages (filtered by either user or params)
 * `GET /api/messages/:id` - get specific message
