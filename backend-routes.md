@@ -1,6 +1,6 @@
 ## HTML ##
 
-* `GET /` `StaticPagesController#root`
+* `GET /` `StaticPages#root`
 
 ## API Endpoints ##
 
@@ -17,7 +17,7 @@
 
 ### subscriptions ###
 * `GET /api/subscriptions` - get all subscriptions for a user (Should this include ones for not open workspaces?)
-(? Do I need to CRUD subscriptions from a separate route or from their respective types?)
+(? Do I need to CRUD subscriptions routes that are separate from their respective types?)
 
 ### workspace ###
 
