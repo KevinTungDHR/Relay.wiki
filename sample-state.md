@@ -117,6 +117,13 @@
         workspaceId: 1
       }
     },
+    threads: {
+      1: {
+        id: 1,
+        parent_message: 320,
+        workspace_id: 1
+      }
+    },
     messages: {
       320: {
         id: 320,
