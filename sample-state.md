@@ -150,7 +150,7 @@
   },
   errors: {
     login: ['Invalid username/password'],
-    messagePrivilege: ['You do not have the privileges to send messages']
+    messagePrivilege: ['You do not have the permissions to send messages']
   },
   session: {
     currentUserId: 3
