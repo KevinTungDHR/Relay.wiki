@@ -9,4 +9,3 @@ Welcome to the Relay wiki!
 * [Frontend Routes and Components](frontend-routes)
 * [Backend Routes](backend-routes)
 * [Sample State](sample-state)
-* [Wireframes](wireframes)
