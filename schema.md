@@ -42,12 +42,17 @@
 | id          | integer   | not null, primary key |
 | name        | string    | not null              |
 | url         | string    | not null              |
-| owner       | integer   | not null, foreign key |
+| owner_id    | integer   | not null, foreign key |
 | created_at  | datetime  | not null              |
 | updated_at  | datetime  | not null              |
 
 * belongs to `owner`
-* `has_many` members
+* `has_many` `subscriptions`
+* `has_many` members `through` `subscriptions`
+* `has_many` channels
+* `has_many` direct chats
+* `has_many` group chats
+* `has_many` threads
 
 ### Channels ###
 
@@ -56,31 +61,31 @@
 | id           | integer   | not null, primary key   |
 | name         | string    | not null                |
 | description  | string    |                         |
-| admin        | integer   | not null, foreign key   |
+| admin_id     | integer   | not null, foreign key   |
 | workspace_id | integer   | not null, foreign key   |
 | public       | boolean   | not null, default: true |
 | created_at   | datetime  | not null                |
 | updated_at   | datetime  | not null                |
 
 * belongs to `admin`
-* `has_many` members
+
+* `has_many` `subscriptions`
+* `has_many` members `through` `subscriptions`
 
 ### Direct Chat ###
 
 | column name  | data type | details               |
 |--------------|-----------|-----------------------|
 | id           | integer   | not null, primary key |
-| user_one_id  | integer   | not null, foreign key |
-| user_two_id  | integer   | not null, foreign key |
 | workspace_id | integer   | not null              |
 | created_at   | datetime  | not null              |
 | updated_at   | datetime  | not null              |
 
-// Repeated data with users. may need to change
-
-* add_index :direct_chats, [:user_one_id, :user_two_id], unique: true
+* need validation to ensure maximum number of subscribers is 2
+* `has_many` `users` `through` `subscriptions`
+* `validates_length_of :users maximum: 2`
 * `has_many` messages
-* `has_many` users
+
 
 ### Group Chat ###
 
@@ -92,20 +97,22 @@
 | updated_at   | datetime  | not null              |
 
 * `has_many` messages
-* `has_many` members
+* `has_many` `subscriptions`
+* `has_many` members `through` `subscriptions`
 
 ### Threads ###
 
-| column name    | data type | details               |
-|----------------|-----------|-----------------------|
-| id             | integer   | not null, primary key |
-| parent_message | integer   | not null, foreign key |
-| workspace_id   | integer   | not null, foreign key |
-| created_at     | datetime  | not null              |
-| updated_at     | datetime  | not null              |
-
-* `has_many` messages
-* `has_many` members
+| column name       | data type | details               |
+|-------------------|-----------|-----------------------|
+| id                | integer   | not null, primary key |
+| parent_message_id | integer   | not null, foreign key |
+| workspace_id      | integer   | not null, foreign key |
+| created_at        | datetime  | not null              |
+| updated_at        | datetime  | not null              |
+* `belongs_to` parent_message
+* `has_many` `messages`
+* `has_many` `subscriptions`
+* `has_many` `members` `through` `subscriptions`
 
 ### Messages ###
 
