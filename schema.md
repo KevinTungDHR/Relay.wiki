@@ -31,12 +31,14 @@
 | subscribeable_id   | big int   | not null, foreign key   |
 | subscribeable_type | string    | not null                |
 | pending            | boolean   | not null, default: true |
+| signed_in          | boolean   | not null, default: true |
 | created_at         | datetime  | not null                |
 | updated_at         | datetime  | not null                |
 
 
 * Subscribeable_type: `Workspaces`, `Channels`, `Group Chats`, `Threads`, (`Direct Messages`?)
 * validates :user_id, uniqueness: { scope: [:subscription_id, :subscription_type] }
+* Added a signed_in boolean because you can be subscribed to a workplace but not signed in if you don't want it to show up in your slack
 
 ### Associations ###
 * `belongs to` `subscribeable`, `polymorphic: true`
