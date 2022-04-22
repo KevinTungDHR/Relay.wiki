@@ -15,40 +15,35 @@
 * `POST /api/session` - log in
 * `DELETE /api/session` - log out
 
-### subscriptions ###
-* `GET /api/subscriptions` - get all subscriptions for a user (Should this include ones for not open workspaces?)
-(? Do I need to CRUD subscriptions routes that are separate from their respective types?)
-
 ### workspace ###
-
-* `GET /api/workspaces` - get workspaces related to a user (Not the ones currently open)
+* `GET /api/workspaces` - 
+  * GET all subscribed workplaces for a user. 
+  * Should use current_user to see which user we are checking.
+  * Should be able to take params for whether or not the user wants only workplaces they are currently signed into.
+* `GET /api/workspaces/:workspaceId` - Probably the most important route. Get all workspace and associated message data for a specific workplace. This is where all the redux state data will come from on the initial connection/load.
 * `POST /api/workspaces` - create a workspace
 * `PATCH /api/workspaces` - update a workspace
 * `DELETE /api/workspaces` - delete a workspace (as an owner)
 
 ### channels ###
-* `GET /api/channels` - get all channels for a workplaces
+* `GET /api/channels/:id` - get channel information when a user first subscribes
 * `POST /api/channels` - create a new channel
 * `PATCH /api/channels` - update a channel
 * `DELETE /api/channels` - delete a channel (as the admin)
 
 ### direct chat ###
-* `GET /api/direct-chats` - get all conversations for a user in a workplace
+* `GET /api/direct-chats/:id` - get messages for a specific direct chat when they first subscribe
 * `POST /api/direct-chats` - start a new direct conversation
 * `DELETE /api/direct-chats` - close a conversation
 
 ### group chat ###
-* `GET /api/group-chats` - get all group chats for a user in a workplace
 * `POST /api/group-chats` - start a new group chat
 * `PATCH /api/group-chats` - update (add/remove) members to group chat (Need to figure out separation of permissions to remove members or if that's even a thing)
 * `DELETE /api/group-chats` - close a conversation
 
 ### threads ###
-* `GET /api/threads` - get all threads in subscriptions
 * `POST /api/threads` - start a new thread
 
 ### messages ###
-* `GET /api/messages` - gets all messages (filtered by either user or params)
-* `GET /api/messages/:id` - get specific message
 * `POST /api/messages` - creates a message
 * `PATCH /api/messages/:id` - edit a message
