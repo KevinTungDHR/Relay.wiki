@@ -14,8 +14,11 @@
 
 * index on `email`, `display_name`, `session_token`
 * `email` and `session_token` => unique: true
+
+### Associations ###
 * `has_many` subscriptions
-* `has_many` messages
+* `has_many` `workspaces`, `channels`, `direct chats`, `group chats`, `threads` `through` `subscriptions`
+* `has_many` `messages`
 * `has_many` owned workspaces
 * `has_many` admined channels
 
@@ -31,9 +34,13 @@
 | created_at         | datetime  | not null                |
 | updated_at         | datetime  | not null                |
 
-* `belongs to` subscribeable, polymorphic: true
+
 * Subscribeable_type: `Workspaces`, `Channels`, `Group Chats`, `Threads`, (`Direct Messages`?)
 * validates :user_id, uniqueness: { scope: [:subscription_id, :subscription_type] }
+
+### Associations ###
+* `belongs to` subscribeable, polymorphic: true
+* belongs_to for user created from validation
 
 ### Workspaces ###
 
@@ -46,7 +53,8 @@
 | created_at  | datetime  | not null              |
 | updated_at  | datetime  | not null              |
 
-* belongs to `owner`
+### Associations ###
+* `belongs_to` `owner`
 * `has_many` `subscriptions`
 * `has_many` members `through` `subscriptions`
 * `has_many` channels
@@ -67,10 +75,12 @@
 | created_at   | datetime  | not null                |
 | updated_at   | datetime  | not null                |
 
-* belongs to `admin`
-
+### Associations ###
+* `belongs_to` `admin`
+* `belongs_to` `workspace`
 * `has_many` `subscriptions`
 * `has_many` members `through` `subscriptions`
+* `has_many` messages
 
 ### Direct Chat ###
 
@@ -81,11 +91,14 @@
 | created_at   | datetime  | not null              |
 | updated_at   | datetime  | not null              |
 
-* need validation to ensure maximum number of subscribers is 2
-* `has_many` `users` `through` `subscriptions`
-* `validates_length_of :users maximum: 2`
+### Associations ###
+* `belongs_to` `workspace`
+* `has_many` `subscriptions`
+* `has_many` users `through` `subscriptions`
 * `has_many` messages
 
+* need validation to ensure maximum number of subscribers is 2
+* `validates_length_of :users maximum: 2`
 
 ### Group Chat ###
 
@@ -96,9 +109,13 @@
 | created_at   | datetime  | not null              |
 | updated_at   | datetime  | not null              |
 
-* `has_many` messages
+### Associations ###
+* `belongs_to` `workspace`
 * `has_many` `subscriptions`
-* `has_many` members `through` `subscriptions`
+* `has_many` users `through` `subscriptions`
+* `has_many` messages
+
+* validate_length_of :users maximum: 9
 
 ### Threads ###
 
@@ -109,10 +126,13 @@
 | workspace_id      | integer   | not null, foreign key |
 | created_at        | datetime  | not null              |
 | updated_at        | datetime  | not null              |
+
+### Associations ###
+* `belongs_to` `workspace`
 * `belongs_to` parent_message
-* `has_many` `messages`
 * `has_many` `subscriptions`
-* `has_many` `members` `through` `subscriptions`
+* `has_many` users `through` `subscriptions`
+* `has_many` messages
 
 ### Messages ###
 
