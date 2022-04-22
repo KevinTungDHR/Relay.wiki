@@ -16,11 +16,11 @@
 * `email` and `session_token` => unique: true
 
 ### Associations ###
-* `has_many` subscriptions
+* `has_many` `subscriptions`
 * `has_many` `workspaces`, `channels`, `direct chats`, `group chats`, `threads` `through` `subscriptions`
 * `has_many` `messages`
-* `has_many` owned workspaces
-* `has_many` admined channels
+* `has_many` `owned workspaces`
+* `has_many` `admined channels`
 
 ### Subscriptions ###
 
@@ -39,8 +39,8 @@
 * validates :user_id, uniqueness: { scope: [:subscription_id, :subscription_type] }
 
 ### Associations ###
-* `belongs to` subscribeable, polymorphic: true
-* belongs_to for user created from validation
+* `belongs to` `subscribeable`, `polymorphic: true`
+* `belongs_to` for user created from validation
 
 ### Workspaces ###
 
@@ -56,11 +56,11 @@
 ### Associations ###
 * `belongs_to` `owner`
 * `has_many` `subscriptions`
-* `has_many` members `through` `subscriptions`
-* `has_many` channels
-* `has_many` direct chats
-* `has_many` group chats
-* `has_many` threads
+* `has_many` `members` `through` `subscriptions`
+* `has_many` `channels`
+* `has_many` `direct chats`
+* `has_many` `group chats`
+* `has_many` `threads`
 
 ### Channels ###
 
@@ -79,8 +79,8 @@
 * `belongs_to` `admin`
 * `belongs_to` `workspace`
 * `has_many` `subscriptions`
-* `has_many` members `through` `subscriptions`
-* `has_many` messages
+* `has_many` `members` `through` `subscriptions`
+* `has_many` `messages`
 
 ### Direct Chat ###
 
@@ -94,8 +94,8 @@
 ### Associations ###
 * `belongs_to` `workspace`
 * `has_many` `subscriptions`
-* `has_many` users `through` `subscriptions`
-* `has_many` messages
+* `has_many` `users` `through` `subscriptions`
+* `has_many` `messages`
 
 * need validation to ensure maximum number of subscribers is 2
 * `validates_length_of :users maximum: 2`
@@ -112,8 +112,8 @@
 ### Associations ###
 * `belongs_to` `workspace`
 * `has_many` `subscriptions`
-* `has_many` users `through` `subscriptions`
-* `has_many` messages
+* `has_many` `users` `through` `subscriptions`
+* `has_many` `messages`
 
 * validate_length_of :users maximum: 9
 
@@ -129,10 +129,10 @@
 
 ### Associations ###
 * `belongs_to` `workspace`
-* `belongs_to` parent_message
+* `belongs_to` `parent_message`
 * `has_many` `subscriptions`
-* `has_many` users `through` `subscriptions`
-* `has_many` messages
+* `has_many` `users` `through` `subscriptions`
+* `has_many` `messages`
 
 ### Messages ###
 
@@ -149,7 +149,7 @@
 
 ### Associations ###
 * `belongs_to` :messageable, polymorphic: true
-* `belongs_to` author
+* `belongs_to` `author`
 
 Polymorphic associations:
 * messageable_types: `Channels`, `Direct Chat`, `Group Chat` and `Threads`
