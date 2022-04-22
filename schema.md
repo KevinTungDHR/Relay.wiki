@@ -146,6 +146,8 @@
 | created_at       | datetime  | not null              |
 | updated_at       | datetime  | not null              |
 
+
+### Associations ###
 * `belongs_to` :messageable, polymorphic: true
 * `belongs_to` author
 
