@@ -38,34 +38,46 @@
       5: {
         id: 5,
         userId: 3,
-        subscribeable_id: 1,
-        subscribeable_type: 'workspace',
+        subscribeableId: 1,
+        subscribeableType: 'workspace',
       },
       6: {
         id: 6,
         userId: 3,
-        subscribeable_id: 1,
-        subscribeable_type: 'channel',
+        subscribeableId: 1,
+        subscribeableType: 'channel',
       },
       7: {
         id: 7,
         userId: 3,
-        subscribeable_id: 3,
-        subscribeable_type: 'channel',
+        subscribeableId: 3,
+        subscribeableType: 'channel',
       },
       9: {
         id: 9,
         userId: 3,
-        subscribeable_id: 5,
-        subscribeable_type: 'group chat',
-      }
+        subscribeableId: 5,
+        subscribeableType: 'group chat',
+      },
+      10: {
+        id: 10,
+        userId: 3,
+        subscribeableId: 1,
+        subscribeableType: 'direct chat',
+      },
+      11: {
+        id: 11,
+        userId: 3,
+        subscribeableId: 2,
+        subscribeableType: 'direct chat',
+      },
     },
     workspaces: {
       1: {
         id: 1,
         name: 'Dunder Mifflin',
         url: 'Dunder-Mifflin.relay.com',
-        owner: 6,
+        ownerId: 6,
       }
     },
     channels: {
@@ -73,7 +85,7 @@
         id: 1,
         name: 'Scranton Branch',
         description: 'Channel for all Scranton employees',
-        admin: 5,
+        adminId: 5,
         workspaceId: 1,
         public: true,
       },
@@ -81,7 +93,7 @@
         id: 3,
         name: 'Finer Things Club',
         description: 'Bookclub to discuss finer things',
-        admin: 3,
+        adminId: 3,
         workspaceId: 1,
         public: false
       },
@@ -89,7 +101,7 @@
         id: 5,
         name: 'Jim\'s barbeque',
         description: 'Don\'t tell michael',
-        admin: 1,
+        adminId: 1,
         workspaceId: 1,
         public: false,
       }
@@ -97,14 +109,10 @@
     directChat: {
       1: {
         id: 1,
-        userOneId: 1,
-        userTwoId: 3,
         workspaceId: 1
       },
       2: {
         id: 2,
-        userOneId: 3,
-        userTwoId: 5,
         workspaceId: 1
       }
     },
@@ -126,30 +134,30 @@
       1: {
         id: 1,
         parent_message: 320,
-        workspace_id: 1
+        workspaceId: 1
       }
     },
     messages: {
       320: {
         id: 320,
         body: 'Can I bring some wine?',
-        author_id: 4,
-        messageable_type: 'channel',
-        messageable_id: 5
+        authorId: 4,
+        messageableType: 'channel',
+        messageableId: 5
       },
       321: {
         id: 321,
         body: 'Why isn\'t Michael coming?',
-        author_id: 2,
-        messageable_type: 'channel',
-        messageable_id: 5
+        authorId: 2,
+        messageableType: 'channel',
+        messageableId: 5
       },
       325: {
         id: 325,
         body: 'I think Michael fell asleep',
-        author_id: 1,
-        messageable_type: 'direct chat',
-        messageable_id: 1
+        authorId: 1,
+        messageableType: 'direct chat',
+        messageableId: 1
       }
     }
 
