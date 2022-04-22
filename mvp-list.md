@@ -9,6 +9,8 @@ Relay, a Slack clone, is a feature-rich communication platformed with persistent
 * Users can create accounts, login, and logout
 * Frontend Auth/Protected Routes
   * Users must be logged in to access features (redirect to login)
+* Demo Login (with already subscribed workplaces and channels*)
+  * (Demo login features will be added per phase)
 
 ### 3. Workspaces, Live Chat/Websockets (4 days) ###
 * Navigate to chat app and open joined workspaces
