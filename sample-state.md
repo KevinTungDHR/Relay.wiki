@@ -26,6 +26,11 @@
         id: 5,
         email: 'MichaelScott@DunderMifflin.com',
         displayName: 'Michael Scarn'
+      },
+      6: {
+        id: 6,
+        email: 'DavidWallace@DunderMifflin.com',
+        displayName: 'David Wallace'
       }
 
     },
@@ -60,7 +65,7 @@
         id: 1,
         name: 'Dunder Mifflin',
         url: 'Dunder-Mifflin.relay.com',
-        owner: 'DavidWallace@DunderMifflin.com'
+        owner: 6,
       }
     },
     channels: {
