@@ -20,10 +20,10 @@
   * GET all subscribed workplaces for a user. 
   * Should use current_user to see which user we are checking.
   * Should be able to take params for whether or not the user wants only workplaces they are currently signed into.
-* `GET /api/workspaces/:workspaceId` - Probably the most important route. Get all workspace and associated message data for a specific workplace. This is where all the redux state data will come from on the initial connection/load.
-* `POST /api/workspaces` - create a workspace
-* `PATCH /api/workspaces` - update a workspace
-* `DELETE /api/workspaces` - delete a workspace (as an owner)
+* `GET /api/workspaces/:id` - Probably the most important route. Get all workspace and associated message data for a specific workplace. This is where all the redux state data will come from on the initial connection/load.
+* `POST /api/workspaces/:id` - create a workspace
+* `PATCH /api/workspaces/:id` - update a workspace
+* `DELETE /api/workspaces/:id` - delete a workspace (as an owner)
 
 ### channels ###
 * `GET /api/channels/:id` - get channel information when a user first subscribes
