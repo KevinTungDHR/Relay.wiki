@@ -15,6 +15,11 @@
 * `POST /api/session` - log in
 * `DELETE /api/session` - log out
 
+### subscriptions ###
+
+* `POST /api/subscriptions` - subscribe to subscription (workspace, channel, group chat)
+* `DELETE /api/subscriptions/:id` - unsubscribe from a subscription
+
 ### workspace ###
 * `GET /api/workspaces` - 
   * GET all subscribed workplaces for a user. 
