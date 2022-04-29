@@ -69,7 +69,7 @@
 | column name  | data type | details                 |
 |--------------|-----------|-------------------------|
 | id           | integer   | not null, primary key   |
-| name         | string    | not null                |
+| name         | string    | not null, indexed       |
 | description  | string    |                         |
 | admin_id     | integer   | not null, foreign key   |
 | workspace_id | integer   | not null, foreign key   |
