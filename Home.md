@@ -2,7 +2,7 @@ Welcome to the Relay wiki!
 
 # Relay Proposal
 
-[Relay Heroku]()
+[Relay Heroku](https://relay-chatting.herokuapp.com/#/)
 
 * [MVP List](mvp-list)
 * [Schema](schema)
